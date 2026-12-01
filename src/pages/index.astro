@@ -104,8 +104,8 @@ const personJsonLd = JSON.stringify({
       description="A co-op submarine game, public WebAR, a cybersecurity training sim, and a library AR scanner."
     />
     <div class="mt-5 grid gap-6 md:grid-cols-2 stagger-children">
-      {featuredProjects.map((project) => (
-        <ProjectCard project={project} />
+      {featuredProjects.map((project, index) => (
+        <ProjectCard project={project} priority={index === 0} />
       ))}
     </div>
     <div class="reveal mt-8">
