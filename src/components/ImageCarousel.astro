@@ -13,9 +13,10 @@ interface Props {
   widths?: number[];
   quality?: number;
   maxHeight?: string;
+  priority?: boolean;
 }
 
-const { slides, focus, id, sizes, widths, quality, maxHeight } = Astro.props;
+const { slides, focus, id, sizes, widths, quality, maxHeight, priority = false } = Astro.props;
 ---
 
 <div class="carousel" id={`carousel-${id}`} data-count={slides.length}>
@@ -24,6 +25,8 @@ const { slides, focus, id, sizes, widths, quality, maxHeight } = Astro.props;
       <Img
         path={slide.path}
         alt={slide.alt}
+        loading={priority && i === 0 ? "eager" : "lazy"}
+        fetchpriority={priority && i === 0 ? "high" : undefined}
         class="carousel-slide"
         sizes={sizes}
         widths={widths}
@@ -85,6 +88,8 @@ const { slides, focus, id, sizes, widths, quality, maxHeight } = Astro.props;
     transform: translateX(-50%);
     display: flex;
     gap: 0.15rem;
+    border-radius: 9999px;
+    background: rgba(0,0,0,0.7);
   }
 
   .carousel-dot {
@@ -105,7 +110,7 @@ const { slides, focus, id, sizes, widths, quality, maxHeight } = Astro.props;
     width: 7px;
     height: 7px;
     border-radius: 9999px;
-    background: rgba(255,255,255,0.35);
+    background: #a3a3a3;
     transition: background 0.2s;
   }
 
@@ -118,7 +123,7 @@ const { slides, focus, id, sizes, widths, quality, maxHeight } = Astro.props;
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    background: rgba(0,0,0,0.45);
+    background: rgba(0,0,0,0.7);
     color: white;
     border: none;
     border-radius: 9999px;
@@ -140,6 +145,14 @@ const { slides, focus, id, sizes, widths, quality, maxHeight } = Astro.props;
 
   .carousel-prev { left: 0.5rem; }
   .carousel-next { right: 0.5rem; }
+
+  /* Keep the shared accent outline inside the clipped image area and on
+     the dark control background, regardless of the slide underneath. */
+  .carousel-dot:focus-visible,
+  .carousel-prev:focus-visible,
+  .carousel-next:focus-visible {
+    outline-offset: -4px;
+  }
 </style>
 
 <script>

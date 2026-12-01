@@ -8,9 +8,10 @@ import { withBase } from "@/utils/paths";
 type Props = {
   project: Project;
   showLink?: boolean;
+  priority?: boolean;
 };
 
-const { project, showLink = true } = Astro.props;
+const { project, showLink = true, priority = false } = Astro.props;
 ---
 
 <article class="project-card reveal spotlight-card">
@@ -23,11 +24,14 @@ const { project, showLink = true } = Astro.props;
         slides={project.mediaSlides}
         focus={project.mediaFocus}
         id={`card-${project.slug}`}
+        priority={priority}
       />
     ) : (
       <Img
         path={project.mediaPath}
         alt={project.mediaAlt}
+        loading={priority ? "eager" : "lazy"}
+        fetchpriority={priority ? "high" : undefined}
         class="project-media"
         style={project.mediaFocus ? `object-position: ${project.mediaFocus};` : undefined}
       />
