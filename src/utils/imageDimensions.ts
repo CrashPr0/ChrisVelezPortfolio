@@ -40,6 +40,10 @@ export const imageDimensions: Record<string, { width: number; height: number }> 
     "width": 1200,
     "height": 630
   },
+  "/images/og/tello-project.jpg": {
+    "width": 1200,
+    "height": 630
+  },
   "/images/og-default.png": {
     "width": 1200,
     "height": 630
