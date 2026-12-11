@@ -499,5 +499,31 @@ export const projects: Project[] = [
       "The spinning book is the moment people see. The HTML panel is what makes the summary readable, and it is also the path when the camera never starts.",
       "Keeping the video on the device is a product rule, not a footer. The app never uploads the camera stream, and the browse path still works when permission is denied."
     ]
+  },
+  {
+    slug: "tello-project",
+    title: "TelloProject",
+    summary:
+      "A browser-based drone programming workshop for kids ages 8-12 that controls DJI Tello drones.",
+    tools: ["JavaScript", "Express", "Node.js", "UDP"],
+    year: "Not specified",
+    impact:
+      "Quick manual controls for takeoff, landing, direction, rotation, flips, and emergency stop, plus a block builder, command log, and connection status.",
+    description: [
+      "The control page offers one-click takeoff and landing, directional moves, rotations, flips, and an emergency stop, along with a block-based program builder, a timestamped command log, and a connection status indicator. An Express server sends commands to the drone over UDP. The computer has to be on the drone's own Wi-Fi network, named TELLO-XXXXXX.",
+      "A student program generator turns a block program into a QR code an instructor scans to load that program on the drone. A QR scanner page reads the code and loads it on the control page. The generator can also copy the program data, and its offline note says that data can be pasted into the control panel instead of scanning. The page on GitHub Pages is the student generator."
+    ],
+    tags: ["Drones", "Workshop", "Education"],
+    mediaAlt: "Tello Drone Control Center with connection status, takeoff, land, emergency stop, directional moves, rotations, and flips",
+    mediaPath: "/images/projects/tello-controls.webp",
+    mediaSlides: [
+      { path: "/images/projects/tello-controls.webp", alt: "Tello Drone Control Center showing Disconnected status, Connect to Drone, takeoff, land, emergency stop, directional moves, rotations, and flips" },
+      { path: "/images/projects/tello-blocks.webp", alt: "Simple Block Programming panel with a five-block Tello program: takeoff, move forward, rotate right, flip forward, and land" },
+      { path: "/images/projects/tello-log.webp", alt: "Command log with timestamped Tello workshop lines after those blocks were added" },
+      { path: "/images/projects/tello-qr.webp", alt: "Student program generator QR code, Copy Program Data button, and the offline note about pasting program data" }
+    ],
+    githubUrl: "https://github.com/CrashPr0/TelloProject",
+    siteUrl: "https://crashpr0.github.io/TelloProject/",
+    siteLabel: "Open student generator"
   }
 ];
