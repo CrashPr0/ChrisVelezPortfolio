@@ -22,7 +22,7 @@ draw.text((108, 96), 'CHRISTOPHER VELEZ', font=font(52, True), fill='#ffffff')
 draw.text((108, 176), 'Robotics, AI & XR engineer', font=font(40), fill='#3ad2f2')
 proof = [
     'RAG advising chatbot in production on Azure (SJSU iSchool)',
-    'Robot Pilot at Figure AI: humanoid robot teleoperation',
+    'Droyd Robotics: working on their robots since December 2026',
     'VR TA for 26 high schoolers, Meta Summer Academy',
     'Public XR and AR projects: CyVerse, Banned Book Week AR',
 ]
