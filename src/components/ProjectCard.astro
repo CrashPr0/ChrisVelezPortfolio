@@ -58,7 +58,7 @@ const { project, showLink = true, priority = false } = Astro.props;
       </dl>
     )}
     <ul class="flex flex-wrap gap-2">
-      {project.tags.map((tag) => <TagPill label={tag} />)}
+      {project.tags.map((tag) => <li class="flex"><TagPill label={tag} /></li>)}
     </ul>
     {showLink && (
       <a
