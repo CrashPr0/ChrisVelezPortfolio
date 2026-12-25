@@ -1,22 +1,28 @@
 export type Experience = {
   company: string;
-  title: string;
-  location: string;
+  /** Leave out until confirmed; the company becomes the heading. */
+  title?: string;
+  location?: string;
   dates: string;
   highlights: string[];
 };
 
 export const experiences: Experience[] = [
   {
+    company: "Droyd Robotics",
+    dates: "December 2026 - Present",
+    highlights: ["I work on the company's robots."]
+  },
+  {
     company: "Figure (Contract)",
     title: "Robot Pilot Team",
     location: "San Jose, CA",
-    dates: "August 2026 - Present",
+    dates: "August 17, 2026 - November 30, 2026",
     highlights: [
-      "I teleoperate humanoid robots on swing shift, keeping remote sessions stable and collecting data for humanoid robots.",
-      "I run deployment testing on a new robot build as part of a pilot team selected by the head deployment engineer.",
-      "I work with a proprietary robotics stack under strict IP controls on what can be seen, logged, or shared.",
-      "I document each shift in handoff notes so the next crew can pick up without redoing setup."
+      "I teleoperated humanoid robots on swing shift, keeping remote sessions stable and collecting data for humanoid robots.",
+      "I ran deployment testing on a new robot build as part of a pilot team selected by the head deployment engineer.",
+      "I worked with a proprietary robotics stack under strict IP controls on what can be seen, logged, or shared.",
+      "I documented each shift in handoff notes so the next crew could pick up without redoing setup."
     ]
   },
   {

@@ -26,8 +26,8 @@ export const proofPoints = [
     href: "/projects/ischool-advising-chatbot"
   },
   {
-    label: "Robot Pilot, Figure AI",
-    detail: "Humanoid robot teleoperation"
+    label: "Droyd Robotics",
+    detail: "Working on their robots since December 2026"
   },
   {
     label: "VR TA, Meta Summer Academy",
