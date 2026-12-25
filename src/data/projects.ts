@@ -4,7 +4,8 @@ export type Project = {
   summary: string;
   role?: string;
   tools: string[];
-  year: string;
+  /** Year or status. Leave out when unknown and the page skips it. */
+  year?: string;
   impact: string;
   description: string[];
   tags: string[];
@@ -43,7 +44,6 @@ export const projects: Project[] = [
       "Turns GLB models into AR web experiences with shareable links and QR codes.",
     role: "Lead Developer",
     tools: ["TypeScript", "React", "vinext", "Vite", "Cloudflare R2", "@google/model-viewer"],
-    year: "Not specified",
     impact:
       "Supports viewing models through Apple Quick Look, Android Scene Viewer, and WebXR.",
     description: [
@@ -96,7 +96,6 @@ export const projects: Project[] = [
       "A browser tool that formats images and videos for Spectre pyramid displays, styled for the SJSU School of Information.",
     role: "Lead Developer",
     tools: ["JavaScript", "Canvas API", "Tailwind CSS", "CSS 3D transforms"],
-    year: "Not specified",
     impact:
       "Provides four-face formatting, live previews, a simulated viewer, and downloads for pyramid display content.",
     description: [
