@@ -17,6 +17,10 @@ interface Props {
 }
 
 const { slides, focus, id, sizes, widths, quality, maxHeight, priority = false } = Astro.props;
+
+// Each dot is a 44px tap target, so longer sets would overflow a phone-width carousel.
+const MAX_DOTS = 5;
+const useCounter = slides.length > MAX_DOTS;
 ---
 
 <div class="carousel" id={`carousel-${id}`} data-count={slides.length}>
@@ -42,16 +46,22 @@ const { slides, focus, id, sizes, widths, quality, maxHeight, priority = false }
 
   {slides.length > 1 && (
     <>
-      <div class="carousel-dots" role="group" aria-label="Slide indicators">
-        {slides.map((_, i) => (
-          <button
-            class:list={["carousel-dot", { active: i === 0 }]}
-            aria-pressed={i === 0 ? "true" : "false"}
-            aria-label={`Slide ${i + 1}`}
-            data-index={i}
-          />
-        ))}
-      </div>
+      {useCounter ? (
+        <p class="carousel-counter" aria-live="polite" aria-atomic="true">
+          <span class="sr-only">Slide </span><span data-current>1</span> / {slides.length}
+        </p>
+      ) : (
+        <div class="carousel-dots" role="group" aria-label="Slide indicators">
+          {slides.map((_, i) => (
+            <button
+              class:list={["carousel-dot", { active: i === 0 }]}
+              aria-pressed={i === 0 ? "true" : "false"}
+              aria-label={`Slide ${i + 1}`}
+              data-index={i}
+            />
+          ))}
+        </div>
+      )}
       <button class="carousel-prev" aria-label="Previous slide">&#8592;</button>
       <button class="carousel-next" aria-label="Next slide">&#8594;</button>
     </>
@@ -118,6 +128,22 @@ const { slides, focus, id, sizes, widths, quality, maxHeight, priority = false }
     background: rgba(255,255,255,0.95);
   }
 
+  .carousel-counter {
+    position: absolute;
+    bottom: 0.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    background: rgba(0,0,0,0.7);
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
   .carousel-prev,
   .carousel-next {
     position: absolute;
@@ -160,6 +186,7 @@ const { slides, focus, id, sizes, widths, quality, maxHeight, priority = false }
     const track = carousel.querySelector<HTMLElement>('.carousel-track')!;
     const dots = carousel.querySelectorAll<HTMLButtonElement>('.carousel-dot');
     const slides = carousel.querySelectorAll<HTMLImageElement>('.carousel-slide');
+    const currentLabel = carousel.querySelector<HTMLElement>('[data-current]');
     const count = parseInt(carousel.dataset.count ?? '1', 10);
     let current = 0;
 
@@ -170,6 +197,7 @@ const { slides, focus, id, sizes, widths, quality, maxHeight, priority = false }
         d.classList.toggle('active', i === current);
         d.setAttribute('aria-pressed', String(i === current));
       });
+      if (currentLabel) currentLabel.textContent = String(current + 1);
       slides.forEach((s, i) => {
         s.setAttribute('aria-hidden', String(i !== current));
       });
