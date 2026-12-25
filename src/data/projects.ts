@@ -401,17 +401,16 @@ export const projects: Project[] = [
     slug: "nsf-sdg-discovery-hall",
     title: "UN SDG Discovery Hall",
     summary:
-      "Unity project for an NSF-funded attention study with the SJSU LTI Lab, the ALA IRC UN Subcommittee, and VERA. One build is documented for Quest in the lab and a desktop or WebGL sample. I built the Unity scene for the VERA software and wrote nearly all of the code, including all interaction logic and behavior.",
+      "Unity project for an NSF-funded attention study with the SJSU LTI Lab, the ALA IRC UN Subcommittee, and VERA. It targets Quest in the lab, with a desktop and WebGL sample for the browser. I built the Unity scene for the VERA software and wrote nearly all of the code, including all interaction logic and behavior.",
     role: "Unity Developer (sole programmer)",
     tools: ["Unity 6", "C#", "Meta Quest", "WebGL", "VERA"],
     year: "Prototype",
     impact:
-      "Logs gaze, fixations, station visits, and clicks for Passive, Interactive, and Guided conditions, and writes research CSV files. No participant results are reported here.",
+      "Logs gaze, fixations, station visits, and clicks for Passive, Interactive, and Guided conditions, and writes research CSV files.",
     description: [
-      "The README is a Unity project for an NSF-funded study of information-seeking and attention in immersive environments. It names the SJSU LTI Lab, the ALA IRC UN Subcommittee, and VERA (Virtual Experience Research Accelerator). A WebGL build of the desktop sample is playable in the browser, and the images on this page are in-game captures from the Discovery Hall.",
-      "Quest Pro has eye tracking. Quest 3 does not, so the project falls back to head gaze. The gaze_source column records which signal a sample used. Fixations use I-VT with a 30 degrees per second threshold and a 100 ms minimum, citing Salvucci and Goldberg 2000. The three conditions are Passive, Interactive, and Guided.",
-      "The menu command Build Discovery Hall Scene generates DiscoveryHall.unity with three placeholder stations: SDG 4, SDG 11, and SDG 13. The README says to rebuild that scene before an editor headset build, because the file is generated output. Unity is pinned to 6000.3.9f1. The project started on 2022.3 and moved to Unity 6 because the VERA plugin requires 6000.0 or newer.",
-      "The study design note has planned sample sizes and dates. Those stay off this page. CONTENT_SOURCES.md says UN icons and photos in the Unity project should be checked against UN guidelines before redistributing them. I did not copy those files here."
+      "This is a Unity project for an NSF-funded study of information-seeking and attention in immersive environments, with the SJSU LTI Lab, the ALA IRC UN Subcommittee, and VERA (Virtual Experience Research Accelerator). A WebGL build of the desktop sample is playable in the browser, and the images on this page are in-game captures from the Discovery Hall.",
+      "Quest Pro has eye tracking. Quest 3 does not, so the project falls back to head gaze, and a gaze_source column records which signal each sample used. Fixations use I-VT with a 30 degrees per second threshold and a 100 ms minimum, following Salvucci and Goldberg (2000). The three conditions are Passive, Interactive, and Guided.",
+      "A menu command generates the Discovery Hall scene with three placeholder stations: SDG 4, SDG 11, and SDG 13. The project started on Unity 2022.3 and moved to Unity 6 because the VERA plugin requires 6000.0 or newer."
     ],
     myRole: [
       "Built the Unity scene for the VERA software at Discovery Hall and wrote nearly all of the code, including all interaction logic and behavior (looking around, how interactions work).",
@@ -432,25 +431,25 @@ export const projects: Project[] = [
     process: [
       {
         heading: "One scene, two rigs",
-        body: "The builder places an OVRCameraRig, with left and right eye gaze, and a DesktopPlayer in the same scene, and switches them at runtime. Desktop controls are WASD or the arrow keys, click to look, and Esc to free the cursor. WEBGL_BUILD.md describes the shareable browser build as that desktop rig, not the Quest APK. On Quest, the README uses the left stick to walk, the right stick to teleport and snap-turn, and either trigger to select what the gaze ray hits."
+        body: "The builder places an OVRCameraRig, with left and right eye gaze, and a DesktopPlayer in the same scene, and switches them at runtime. Desktop controls are WASD or the arrow keys, click to look, and Esc to free the cursor. The shareable browser build uses the desktop rig, not the Quest APK. On Quest, the left stick walks, the right stick teleports and snap-turns, and either trigger selects what the gaze ray hits."
       },
       {
         heading: "What the session writes",
-        body: "GazeProvider emits one gaze ray per frame. AttentionTarget stores dwell, look count, and time to first look for a labeled area. SdgStation records visits. StudyEventLogger writes clicks, key presses, station enter and exit, docent guidance, quiz responses, and session start and end. A web sample can POST the CSVs through RemoteDataUploader. VeraBridge is the seam to the VERA plugin. Portal credentials load from vera_credentials.json, which is gitignored."
+        body: "GazeProvider emits one gaze ray per frame. AttentionTarget stores dwell, look count, and time to first look for a labeled area. SdgStation records visits. StudyEventLogger writes clicks, key presses, station enter and exit, docent guidance, quiz responses, and session start and end. A web sample can POST the CSVs through RemoteDataUploader. VeraBridge is the seam to the VERA plugin. Portal credentials stay out of the repository."
       },
       {
         heading: "WebGL when Meta's registry fails",
-        body: "WEBGL_BUILD.md says Unity can fail the whole package resolve when Meta's npm registry is unreachable, which also blocks VERA's dependencies. The documented escape hatch removes com.meta.xr.sdk.core and the scoped registry, then adds the scripting define NSFGRANT_NO_META so gaze scripts compile against stubs. Those stubs are not a headset runtime. The note says to put the Meta package back and clear the define before a Quest build."
+        body: "When Meta's npm registry is unreachable, Unity can fail the whole package resolve, which also blocks VERA's dependencies. The workaround removes com.meta.xr.sdk.core and the scoped registry, then adds the scripting define NSFGRANT_NO_META so gaze scripts compile against stubs. Those stubs are not a headset runtime, so the Meta package goes back in and the define is cleared before a Quest build."
       }
     ],
     challenges: [
       "Quest 3 has no eye tracker. Head gaze is the fallback, and the two signals have to stay separable. Dropping gaze_source would mix them.",
-      "The Discovery Hall scene file is generated. An editor build that skips the menu command ships whatever scene was already on disk. SCREENSHOTS.md also says the scene files are not in the repository until that command runs.",
-      "The README treats eye-tracking data as identifiable. Logs go to the app's private storage, and StudyData plus CSV exports are gitignored. This page does not include session files, and it does not claim an IRB status."
+      "The Discovery Hall scene file is generated, so an editor build that skips the menu command ships whatever scene was already on disk. The scene has to be rebuilt before a headset build.",
+      "Eye-tracking data is treated as identifiable. Logs go to the app's private storage, and study data and CSV exports stay out of the repository."
     ],
     lessons: [
-      "A frame-aligned gaze sample is not the headset's native eye-tracker clock. The README says analyses that need the native timestamps should resample on timestamp_utc_ms.",
-      "The browser demo and the lab headset are not the same signal. WEBGL_BUILD.md is explicit that the WebGL build is the desktop rig. I do not want a share link described as the Quest study."
+      "A frame-aligned gaze sample is not the headset's native eye-tracker clock. Analyses that need the native timestamps should resample on timestamp_utc_ms.",
+      "The browser demo and the lab headset are not the same signal. The WebGL build is the desktop rig, so a share link should not be described as the Quest study."
     ]
   },
   {
@@ -465,9 +464,9 @@ export const projects: Project[] = [
     impact:
       "Public scanner for the library event: eighteen cover targets, eight floors, one library, with camera processing kept on the phone.",
     description: [
-      "The live page credits me, Chris Velez, as the creator. The banner is the 2026 Let Books Be campaign, October 4-10, 2026. Its alt text names SJSU King Library, the College of Humanities and the Arts, the Pride Center, the Campus Reading Program, and the Ethnic Studies Collaborative.",
-      "The landing says 18 books, 8 floors, one library. Find a featured book in King Library, point the camera at the cover, and the app anchors a floating, spinning 3D book. An HTML summary opens at the same time so the text stays readable. Browse all featured books works with no camera. If the camera is blocked, the page offers a visual preview. The privacy line says camera processing stays on the device and is never recorded.",
-      "The README's target pack is eighteen covers: seventeen from the installation sheet, plus the approved 2008 Bantam trade paperback of I, Robot. At runtime the app reads only same-origin files under public/data and public/assets. It does not contact a catalog. The README also lists a private Sites host. I am not linking that here, and I am not putting the cover image files on this portfolio."
+      "I created this scanner for Banned Books Week, October 4-10, 2026. The event banner carries the 2026 Let Books Be campaign and names SJSU King Library, the College of Humanities and the Arts, the Pride Center, the Campus Reading Program, and the Ethnic Studies Collaborative.",
+      "It covers 18 books across 8 floors of one library. Find a featured book in King Library, point the camera at the cover, and the app anchors a floating, spinning 3D book. An HTML summary opens at the same time so the text stays readable. Browsing all the featured books works with no camera, and if the camera is blocked, the page offers a visual preview. Camera processing stays on the device and is never recorded.",
+      "The target pack is eighteen covers: seventeen from the installation sheet, plus the approved 2008 Bantam trade paperback of I, Robot. At runtime the app reads only its own files and does not contact a catalog."
     ],
     tags: ["AR", "Library", "Mobile", "MindAR", "A-Frame"],
     mediaAlt: "Banned Books AR landing page for the King Library scanner",
@@ -478,21 +477,21 @@ export const projects: Project[] = [
     process: [
       {
         heading: "Event page, then the camera",
-        body: "The first screen is the week, not one title. Start the AR scanner requests the camera, which needs HTTPS or localhost. A printed sticker can open one book with ?book= plus the book id, for example candide. QR decoding runs at most four times a second and pauses while a cover is tracked, so MindAR keeps priority."
+        body: "The first screen is the week, not one title. Starting the scanner requests the camera, which needs HTTPS or localhost. A printed sticker can open one book with ?book= plus the book id, for example candide. QR decoding runs at most four times a second and pauses while a cover is tracked, so MindAR keeps priority."
       },
       {
         heading: "Compiling the image targets",
-        body: "npm run compile:target opens MindAR 1.2.5's compiler in the browser, compiles every cover in order, writes public/assets/banned-books.mind, and records each cover's SHA-256. The live page loads A-Frame 1.6.0 and that MindAR build from vendor files. jsQR is the dependency that reads the stickers. npm run check:target compares the pack with those hashes."
+        body: "A compile script opens MindAR 1.2.5's compiler in the browser, compiles every cover in order, writes the target file, and records each cover's SHA-256. The live page loads A-Frame 1.6.0 and that MindAR build from vendor files. jsQR is the dependency that reads the stickers. A check script compares the pack with those hashes."
       },
       {
         heading: "Covers and the catalog",
-        body: "npm run scrape can refresh one pinned cover from Penguin Random House's ISBN endpoint. The script allowlists that host, checks that the bytes are a JPEG, and marks the MindAR target stale if the image changes. Live SJPL fetching stays off unless the command is run with --live-sjpl --authorized, and the README says to do that only after permission is documented. Candidate covers are marked unreviewed until they are matched to the physical books."
+        body: "A scrape script can refresh one pinned cover from Penguin Random House's ISBN endpoint. It allowlists that host, checks that the bytes are a JPEG, and marks the MindAR target stale if the image changes. Live SJPL fetching stays off by default and is meant to be turned on only after permission is documented. Candidate covers are marked unreviewed until they are matched to the physical books."
       }
     ],
     challenges: [
-      "The README says to test the physical library copy, not only a photo on another screen. Jackets, stickers, glare, and reprints can change whether the target still matches.",
-      "The repository records where a cover came from. That note is not a license to reproduce the art. The cover files stay in the project repo, not on this site.",
-      "A-Frame, MindAR, the cover, and the .mind file are pinned together. The README says to re-test iOS Safari and Android Chrome when any of those change. I am not claiming that re-test is done."
+      "Jackets, stickers, glare, and reprints can change whether a target still matches, so testing needs the physical library copy, not only a photo on another screen.",
+      "Recording where a cover came from is not a license to reproduce the art, so the cover files stay in the project repo and off this site.",
+      "A-Frame, MindAR, the cover, and the .mind file are pinned together. Changing any of them means re-testing iOS Safari and Android Chrome."
     ],
     lessons: [
       "The spinning book is the moment people see. The HTML panel is what makes the summary readable, and it is also the path when the camera never starts.",
