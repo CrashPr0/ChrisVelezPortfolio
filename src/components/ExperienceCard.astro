@@ -16,7 +16,7 @@ const { item } = Astro.props;
         <h3 class="font-display text-lg font-bold text-white">{item.title ?? item.company}</h3>
         {item.title && <p class="mt-1 text-sm text-accent-400">{item.company}</p>}
       </div>
-      <div class="text-right text-[0.65rem] font-medium uppercase tracking-[0.2em] text-neutral-400">
+      <div class="sm:text-right text-[0.65rem] font-medium uppercase tracking-[0.2em] text-neutral-400">
         {item.location && <p>{item.location}</p>}
         <p>{item.dates}</p>
       </div>
