@@ -397,6 +397,39 @@
   }
 }
 
+/* Sections not scrolled to yet are still hidden, so show them when printing. */
+@media print {
+  * {
+    animation: none !important;
+  }
+
+  .reveal,
+  .js-reveal-pending {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .skip-link,
+  .carousel-dots,
+  .carousel-counter,
+  .carousel-prev,
+  .carousel-next {
+    display: none !important;
+  }
+
+  header.sticky {
+    position: static;
+  }
+
+  h1, h2, h3,
+  .proof-link,
+  .nav-link,
+  [class*="text-white"] {
+    color: #111 !important;
+  }
+}
+
 /* Muted text remains readable on the dark card surfaces. */
 .text-neutral-500 { color: #a3a3a3; }
 .text-white\/40, .text-white\/50 { color: rgba(255, 255, 255, 0.7); }
