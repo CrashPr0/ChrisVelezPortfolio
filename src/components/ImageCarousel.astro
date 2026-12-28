@@ -38,7 +38,7 @@ const useCounter = slides.length > MAX_DOTS;
         aria-hidden={i !== 0 ? "true" : undefined}
         style={[
           focus ? `object-position: ${focus}` : "",
-          maxHeight ? `max-height: ${maxHeight}` : "",
+          maxHeight ? `--slide-max-height: ${maxHeight}` : "",
         ].filter(Boolean).join("; ") || undefined}
       />
     ))}
@@ -70,6 +70,7 @@ const useCounter = slides.length > MAX_DOTS;
 
 <style>
   .carousel {
+    container-type: inline-size;
     position: relative;
     width: 100%;
     overflow: hidden;
@@ -89,7 +90,8 @@ const useCounter = slides.length > MAX_DOTS;
     flex: 0 0 100%;
     width: 100%;
     object-fit: contain;
-    max-height: 420px;
+    /* One tall slide would otherwise stretch the frame around every other slide. */
+    max-height: min(var(--slide-max-height, 420px), 75cqw);
     display: block;
   }
 
