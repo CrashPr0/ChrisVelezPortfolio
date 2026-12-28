@@ -249,6 +249,17 @@
     }
   }
 
+  .text-link {
+    @apply inline-flex min-h-11 items-center text-accent-400 underline decoration-accent-400/40 underline-offset-4;
+    transition: color 160ms ease, text-decoration-color 160ms ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .text-link:hover {
+      @apply text-accent-300 decoration-accent-300;
+    }
+  }
+
   .project-card {
     @apply overflow-hidden rounded-2xl border border-white/[0.08] bg-surface-800/60;
     box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
