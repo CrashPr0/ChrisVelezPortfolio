@@ -21,7 +21,7 @@ import { withBase } from "@/utils/paths";
 
   <section class="container pb-24 md:pb-32">
     <div class="grid gap-6 md:grid-cols-2">
-      {projects.map((project) => (
+      {projects.map((project, index) => (
         <a
           href={withBase(`/projects/${project.slug}`)}
           class="reveal group flex flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-surface-800/60"
@@ -35,6 +35,8 @@ import { withBase } from "@/utils/paths";
               path={project.mediaSlides ? project.mediaSlides[0].path : project.mediaPath}
               alt={project.mediaSlides?.[0].alt ?? project.mediaAlt}
               class="aspect-video w-full object-cover"
+              loading={index < 2 ? "eager" : "lazy"}
+              fetchpriority={index === 0 ? "high" : undefined}
               sizes="(min-width: 1024px) 370px, (min-width: 768px) 50vw, 100vw"
               style={project.mediaFocus ? `object-position: ${project.mediaFocus};` : undefined}
             />

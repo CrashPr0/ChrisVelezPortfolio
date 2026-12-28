@@ -104,6 +104,7 @@ const { project } = Astro.props;
         sizes="(min-width: 1152px) 1088px, 100vw"
         widths={[480, 800, 1280, 1600, 1920]}
         maxHeight="640px"
+        priority
       />
     ) : (
       <Img
@@ -112,6 +113,7 @@ const { project } = Astro.props;
         sizes="(min-width: 1152px) 1088px, 100vw"
         widths={[640, 1100, 1600, 1920]}
         loading="eager"
+        fetchpriority="high"
         class="w-full rounded-xl object-cover"
         style={`aspect-ratio: 16/9; object-position: ${project.mediaFocus ?? "center"};`}
       />
