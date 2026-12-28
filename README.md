@@ -4,7 +4,7 @@ The source for [chrisvelez.dev](https://chrisvelez.dev). It's a static site buil
 
 ## Run it locally
 
-You need Node 20 or newer.
+You need Node 22.23.4 or newer.
 
 ```bash
 npm install
