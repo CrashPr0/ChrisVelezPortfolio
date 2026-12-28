@@ -15,6 +15,6 @@ export default defineConfig({
   output: "static",
   integrations: [sitemap()],
   redirects: {
-    "/experience": withBasePath("/resume")
+    "/experience": withBasePath("/resume/")
   }
 });
