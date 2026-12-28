@@ -1,167 +1,55 @@
-# Christopher Velez Portfolio (Astro + Tailwind + TypeScript)
+# Christopher Velez's portfolio
 
-A production-ready, static portfolio website designed for GitHub Pages deployment.
+The source for [chrisvelez.dev](https://chrisvelez.dev). It's a static site built with Astro, Tailwind CSS and TypeScript, hosted on GitHub Pages.
 
-## Tech Stack
+## Run it locally
 
-- Astro (static output)
-- Tailwind CSS
-- TypeScript
-- GitHub Actions for deployment
-
-## Quick Start
-
-1. Install dependencies:
-
-   ```bash
-   npm install
-   ```
-
-2. Run locally:
-
-   ```bash
-   npm run dev
-   ```
-
-3. Build static output:
-
-   ```bash
-   npm run build
-   ```
-
-4. Preview production build:
-
-   ```bash
-   npm run preview
-   ```
-
-## Project Structure
-
-```text
-.
-├─ .github/workflows/deploy.yml
-├─ public/
-│  ├─ favicon.svg
-│  ├─ robots.txt
-│  ├─ resume/
-│  │  ├─ Christopher_Velez_CV.pdf
-│  │  └─ README.txt
-│  ├─ scripts/
-│  │  └─ site.js
-│  └─ (images now live in src/assets/images/)
-│     ├─ Chris_Velez_Headshot.jpeg
-│     ├─ benthos-header.png
-│     ├─ benthos.jpg
-│     ├─ project-immersion-2026.jpg
-│     ├─ project-ischool-chatbot.png
-│     ├─ SharksWayIMG1.jpg
-│     ├─ SharksWayIMG2.jpg
-│     ├─ StemZoneSantaClara1.jpg
-│     ├─ StemZoneSantaClara2.jpg
-│     └─ PhotogrametryWorkshop.jpg
-├─ src/
-│  ├─ components/
-│  │  ├─ ExperienceCard.astro
-│  │  ├─ Footer.astro
-│  │  ├─ ImageCarousel.astro
-│  │  ├─ NavBar.astro
-│  │  ├─ ProjectCard.astro
-│  │  ├─ SectionHeading.astro
-│  │  └─ TagPill.astro
-│  ├─ data/
-│  │  ├─ experience.ts
-│  │  ├─ projects.ts
-│  │  └─ site.ts
-│  ├─ layouts/
-│  │  └─ BaseLayout.astro
-│  ├─ pages/
-│  │  ├─ 404.astro
-│  │  ├─ about.astro
-│  │  ├─ contact.astro
-│  │  ├─ index.astro
-│  │  ├─ projects.astro
-│  │  ├─ projects/[slug].astro
-│  │  └─ resume.astro
-│  ├─ styles/global.css
-│  └─ env.d.ts
-├─ astro.config.mjs
-├─ postcss.config.cjs
-├─ tailwind.config.mjs
-├─ tsconfig.json
-└─ package.json
-```
-
-## Content Customization
-
-Update these files first:
-
-- `src/data/site.ts` for name, email, GitHub, LinkedIn, resume path, and metadata.
-- `src/data/projects.ts` for project cards and detailed case studies.
-- `src/data/experience.ts` for experience timeline content.
-
-### Resume File
-
-The public PDF is `public/resume/Christopher_Velez_CV.pdf`. `resumePath` in `src/data/site.ts` points at `/resume/Christopher_Velez_CV.pdf`. Replace that file in place, or change `resumePath` if the filename changes.
-
-`/experience` redirects to `/resume` (see `redirects` in `astro.config.mjs`).
-
-### Images
-
-Project photos and the headshot live in `src/assets/images/placeholders/`. Paths are set in:
-
-- `src/data/site.ts` (`headshotPath`)
-- `src/data/projects.ts` (`mediaPath` and `mediaSlides`)
-
-Keep photos as JPEG (`.jpg`) and graphics that need transparency as PNG. Large phone originals should be resized to about 1600px wide before commit.
-
-## GitHub Pages Deployment
-
-This repo includes `.github/workflows/deploy.yml` that auto-deploys on pushes to `main`.
-
-### 1) Enable GitHub Pages in your repo
-
-In your GitHub repository:
-
-1. Go to **Settings -> Pages**
-2. Under **Build and deployment**, set **Source** to **GitHub Actions**
-
-### 2) Configure the deployment URL/base path
-
-Update environment values in `.github/workflows/deploy.yml`:
-
-- `SITE_URL`:
-  - User site: `https://username.github.io`
-  - Project site: `https://username.github.io/repository-name`
-- `BASE_PATH`:
-  - User site: leave empty (`""`) or set `/`
-  - Project site: set `"/repository-name/"` (recommended explicit setting)
-
-The Astro config also auto-detects project-site base path from the repository name when running in GitHub Actions.
-
-For this repo (`CrashPr0/ChrisVelezPortfolio`), the expected GitHub Pages URL is:
-
-- `https://chrisvelez.dev` (custom domain via `public/CNAME`)
-
-### 3) Push to deploy
+You need Node 20 or newer.
 
 ```bash
-git add .
-git commit -m "Initial portfolio site"
-git push origin main
+npm install
+npm run dev
 ```
 
-After Actions completes, your site is live on GitHub Pages.
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Local site with live reload |
+| `npm run check` | Type check |
+| `npm run build` | Build the site into `dist/` |
+| `npm run preview` | Serve the built site |
 
-## Accessibility and Performance Notes
+## Where things are
 
-- Semantic landmarks and heading hierarchy.
-- Reduced-motion support for reveal animations and carousel autoplay.
-- Static rendering only (no backend/server features).
-- Responsive layout tuned for mobile and desktop.
-- `robots.txt`, a generated sitemap, and Person JSON-LD on the home page.
+| Path | What's in it |
+| --- | --- |
+| `src/data/site.ts` | Name, email, links, resume path, homepage proof points |
+| `src/data/projects.ts` | Every project: card text, images and full write-up |
+| `src/data/experience.ts` | Work experience, used on the homepage and Resume page |
+| `src/pages/` | One file per page. `projects/[slug].astro` builds all the project pages |
+| `src/components/` | Cards, carousel, nav, footer |
+| `src/styles/global.css` | Shared styles, including print |
+| `src/assets/images/` | Photos and screenshots, resized and converted during the build |
+| `public/` | Files served as they are: resume PDF, icons, sharing images, `site.js` |
 
-## Optional Enhancements
+## Common edits
 
-- Add blog/content collections.
-- Add analytics (Plausible or GA4).
-- Per-page Open Graph images (the site currently shares one image).
+**Add a project.** Add an entry to `src/data/projects.ts` and put its images in `src/assets/images/projects/`. Image paths in the data file start at `/images/`, for example `/images/projects/cyverse-hub.webp`. Leave out any optional field you don't know, such as `year`, and the page skips it.
+
+**Change which projects are featured.** Set `featured: 1`, `2`, `3` and so on. Those projects show on the homepage and come first on the Projects page, in that order.
+
+**Update sharing images.** Each project has its own link preview image in `public/images/og/`. After adding a project or changing its main image, run:
+
+```bash
+python3 scripts/generate-site-images.py
+```
+
+It needs Pillow and the DejaVu Sans font. It also redraws `og-default.png` (used by every other page) and the icons. The text on `og-default.png` is in the script.
+
+**Replace the resume.** Overwrite `public/resume/Christopher_Velez_CV.pdf`. If the file name changes, update `resumePath` in `src/data/site.ts`. The Resume page itself comes from the data files, so update those too.
+
+## Publishing
+
+1. Open a pull request. GitHub runs the type check and build on it.
+2. Merge it into `main`. The site deploys on its own (`.github/workflows/deploy.yml`).
+
+The domain is set in `public/CNAME`. To host the site somewhere else, change `SITE_URL` and `BASE_PATH` in the deploy workflow.

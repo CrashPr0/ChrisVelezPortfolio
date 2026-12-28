@@ -346,12 +346,6 @@
   }
 }
 
-/* bg-orb and bg-grid elements hidden for stark aesthetic */
-.bg-orb,
-.bg-grid {
-  display: none;
-}
-
 /*
   Reveal: content VISIBLE by default (no opacity gate).
   JS adds js-reveal-pending before observing, then is-visible on entry.
