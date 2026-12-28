@@ -3,7 +3,7 @@ import Img from "@/components/Img.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import SectionHeading from "@/components/SectionHeading.astro";
 import TagPill from "@/components/TagPill.astro";
-import { projects } from "@/data/projects";
+import { orderedProjects } from "@/utils/projectOrder";
 import { withBase } from "@/utils/paths";
 ---
 
@@ -21,7 +21,7 @@ import { withBase } from "@/utils/paths";
 
   <section class="container pb-24 md:pb-32">
     <div class="grid gap-6 md:grid-cols-2">
-      {projects.map((project, index) => (
+      {orderedProjects.map((project, index) => (
         <a
           href={withBase(`/projects/${project.slug}`)}
           class="reveal group flex flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-surface-800/60"

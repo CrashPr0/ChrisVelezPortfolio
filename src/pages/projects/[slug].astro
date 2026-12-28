@@ -3,11 +3,11 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import ImageCarousel from "@/components/ImageCarousel.astro";
 import Img from "@/components/Img.astro";
 import TagPill from "@/components/TagPill.astro";
-import { projects } from "@/data/projects";
+import { orderedProjects } from "@/utils/projectOrder";
 import { withBase } from "@/utils/paths";
 
 export function getStaticPaths() {
-  return projects.map((project) => ({
+  return orderedProjects.map((project) => ({
     params: { slug: project.slug },
     props: { project },
   }));
@@ -253,9 +253,9 @@ const { project } = Astro.props;
   <nav class="container border-t border-white/[0.06] py-10" aria-label="Project navigation">
     <div class="flex items-center justify-between gap-4">
       {(() => {
-        const idx = projects.findIndex((p) => p.slug === project.slug);
-        const prev = projects[idx - 1];
-        const next = projects[idx + 1];
+        const idx = orderedProjects.findIndex((p) => p.slug === project.slug);
+        const prev = orderedProjects[idx - 1];
+        const next = orderedProjects[idx + 1];
         return (
           <>
             {prev ? (
