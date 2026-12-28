@@ -128,9 +128,9 @@
   }
 
   /* ── Stagger cascade: children animate in with fade-up ─────── */
-  /* "both" fill-mode: respects animation-delay, holds end state */
+  /* "backwards" hides items during their delay, then lets go so hover styles work */
   .stagger-children > * {
-    animation: fade-up 280ms var(--ease-out-quint) both;
+    animation: fade-up 280ms var(--ease-out-quint) backwards;
   }
   .stagger-children > *:nth-child(1) { animation-delay: 0ms; }
   .stagger-children > *:nth-child(2) { animation-delay: 60ms; }
@@ -360,19 +360,18 @@
   transition: opacity 250ms ease-out, transform 250ms var(--ease-out-quint);
 }
 
-.js-reveal-pending {
+/* Only the hidden state sets a transform, so hover styles still work once shown. */
+.js-reveal-pending:not(.is-visible) {
   opacity: 0;
   transform: translateY(10px);
 }
 
-.reveal.is-visible,
-.reveal:not(.js-reveal-pending) {
-  opacity: 1;
-  transform: none;
+.project-card.reveal {
+  transition: opacity 250ms ease-out, transform 200ms var(--ease-out-cubic), border-color 200ms var(--ease-out-cubic), box-shadow 200ms var(--ease-out-cubic);
 }
 
 /* Hero card is above-fold — skip JS reveal, use CSS animation directly */
-.hero-card.js-reveal-pending {
+.hero-card.js-reveal-pending:not(.is-visible) {
   opacity: 1;
   transform: none;
 }
