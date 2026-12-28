@@ -4,6 +4,8 @@ import NavBar from "@/components/NavBar.astro";
 import Footer from "@/components/Footer.astro";
 import { siteConfig } from "@/data/site";
 import { withBase, hrefFor } from "@/utils/paths";
+import geistLatin from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url";
+import "@fontsource-variable/geist/wght.css";
 import "@/styles/global.css";
 
 type Props = {
@@ -45,9 +47,7 @@ const imageType = /\.jpe?g$/i.test(image) ? "image/jpeg" : "image/png";
     <meta name="author" content={siteConfig.name} />
     <meta name="robots" content={robots} />
     <link rel="canonical" href={canonical} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="preload" href={geistLatin} as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/x-icon" href={withBase("/favicon.ico")} />
     <link rel="icon" type="image/png" sizes="32x32" href={withBase("/favicon.png")} />
     <link rel="apple-touch-icon" sizes="180x180" href={withBase("/apple-touch-icon.png")} />
