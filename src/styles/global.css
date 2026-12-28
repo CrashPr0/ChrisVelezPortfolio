@@ -226,7 +226,7 @@
   }
 
   .nav-link {
-    @apply inline-flex min-h-11 min-w-11 items-center justify-center rounded-md px-2 py-2 md:px-3 text-xs font-medium uppercase tracking-wider text-neutral-400;
+    @apply inline-flex min-h-11 min-w-11 items-center justify-center rounded-md px-1 py-2 min-[340px]:px-1.5 min-[400px]:px-2 md:px-3 text-xs font-medium uppercase min-[400px]:tracking-wider text-neutral-400;
     transition: color 160ms ease, background-color 160ms ease;
   }
 
