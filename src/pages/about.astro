@@ -342,11 +342,8 @@ const socialLinks = [
     width: 100%;
     height: 100%;
     object-fit: cover;
-    /* This photo has wall above the hair. Scale it in so the circular
-       mask stays on that wall instead of cutting the top of his head. */
+    /* Start at the top of the photo so the circle keeps the wall above the hair. */
     object-position: center top;
-    transform: scale(0.88);
-    transform-origin: center 22%;
   }
 
   /* Social links */
